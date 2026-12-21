@@ -13,7 +13,7 @@
             "packageNameTemplate": "datadog/agent"
         }
     ],
-    "description": "This file is managed by Terraform. Manual changes will be overwritten. To update this file, look for the `renovate_config` module being used in the `repositories` directory in our Terraform repo.",
+    "description": "Managed by Terraform in https://github.com/fishbrain/terraform. Edits here are overwritten.",
     "extends": [
         "config:recommended",
         "docker:pinDigests",
@@ -28,8 +28,7 @@
     ],
     "hostRules": [],
     "ignorePaths": [
-        "node_modules/**",
-        ".github/workflows/semgrep.yml"
+        "node_modules/**"
     ],
     "internalChecksFilter": "strict",
     "minimumReleaseAge": "7 days",
@@ -39,6 +38,14 @@
                 "datadog/agent"
             ],
             "pinDigests": false
+        },
+        {
+            "matchPackageNames": [
+                "fishbrain/shared-workflows",
+                "@fishbrain/eslint-config-base",
+                "@fishbrain/eslint-config-react"
+            ],
+            "minimumReleaseAge": "0 days"
         },
         {
             "automerge": true,
@@ -97,5 +104,8 @@
     "reviewersFromCodeOwners": true,
     "schedule": [
         "* * * * 1-5"
-    ]
+    ],
+    "toolSettings": {
+        "nodeMaxMemory": 2048
+    }
 }
